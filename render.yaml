@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: language-translator
+    runtime: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn translator_project.wsgi:application"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: MS_TRANSLATOR_KEY
+        sync: false
+      - key: MS_TRANSLATOR_ENDPOINT
+        value: "https://api.cognitive.microsofttranslator.com"
+      - key: MS_TRANSLATOR_REGION
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.12.0"
